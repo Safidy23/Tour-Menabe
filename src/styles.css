@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lagoon: #87ceeb;
+  --color-deep: #123b50;
+  --color-sand: #f2a65a;
+  --color-leaf: #244b36;
+  --color-mist: #f5f7fa;
+  --color-ink: var(--color-deep);
+  --color-surface: #ffffff;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-mist font-sans text-ink antialiased; overscroll-behavior-y: none; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.14; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-sand); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition active:scale-[.97] disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn-primary { @apply btn bg-sand text-deep shadow-lg shadow-sand/30 hover:brightness-105; }
+  .btn-dark { @apply btn bg-ink text-surface hover:opacity-90; }
+  .btn-ghost { @apply btn border border-ink/15 bg-surface text-ink hover:border-ink/40; }
+  .card { @apply rounded-3xl border border-ink/6 bg-surface shadow-[0_2px_16px_rgb(18_59_80/0.06)]; }
+  .chip { @apply inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition; }
+  .field { @apply min-h-13 w-full rounded-2xl border border-ink/15 bg-surface px-4 text-base text-ink placeholder:text-ink/40 focus:border-ink; }
+  /* Carrousel tactile sur mobile, grille à partir de la tablette */
+  .rail { @apply -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3; scrollbar-width: none; }
+  .rail > * { @apply w-[78%] shrink-0 snap-start sm:w-auto; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Administration */
+@utility abtn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ink/10 bg-surface px-3.5 text-sm font-medium shadow-sm hover:border-ink/30;
+}
+
+@layer components {
+  .atable { @apply w-full text-left text-sm; }
+  .atable th { @apply border-b border-ink/10 bg-mist px-3 py-3 font-medium text-ink/60; }
+  .atable td { @apply border-b border-ink/6 px-3 py-2.5; }
+  .atable input[type='checkbox'] { @apply size-4.5 accent-ink; }
+}
+
+/* Mode sombre */
+html.dark {
+  color-scheme: dark;
+  --color-mist: #0c161c;
+  --color-surface: #14242e;
+  --color-ink: #e6eff4;
+}
+html.dark .text-leaf { color: #9fd3ae; }
+html.dark .page-head { background: linear-gradient(#1b4356, var(--color-mist)); }
+
+.text-leaf-fixed { color: #244b36; }
+
+/* Icônes au trait fin, identiques sur tout le site */
+svg.lucide { stroke-width: 1.6; }
+
+@media print {
+  body { background: #fff; color: #123b50; }
+  header.sticky, footer, nav, button { display: none !important; }
+  article header { display: flex !important; }
+}
