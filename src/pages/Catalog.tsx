@@ -2,7 +2,7 @@ import { Check, ChevronLeft, Clock, MapPin, Search, Share2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { CircuitCard, DestinationCard, PageHead, Photo, useTitle } from '../components/ui'
-import { activities, ariary } from '../data/content'
+import { activities, ariary, foreign, RATES } from '../data/content'
 import { useCatalog } from '../lib/catalog'
 import { useFavorites } from '../lib/favorites'
 import { NotFound } from './Info'
@@ -122,7 +122,7 @@ export function DestinationDetail() {
   useTitle(d?.name ?? 'Page introuvable')
   if (!d) return loading ? <p className="p-10 text-center" role="status">Chargement…</p> : <NotFound />
   return (
-    <DetailShell key={d.slug} back="/destinations" images={d.images} name={d.name} badge={d.category} meta={`${d.duration} · ${d.area}`} bookHref={`/reserver?choix=${d.slug}`} price={d.price ? <p className="font-extrabold">{ariary(d.price)} <span className="text-xs font-medium text-ink/60">{d.priceDemo ? '(exemple)' : '/ pers.'}</span></p> : undefined}>
+    <DetailShell key={d.slug} back="/destinations" images={d.images} name={d.name} badge={d.category} meta={`${d.duration} · ${d.area}`} bookHref={`/reserver?choix=${d.slug}`} price={d.price ? <p className="font-extrabold">{ariary(d.price)} <span className="text-xs font-medium text-ink/60">{d.priceDemo ? '(exemple)' : '/ pers.'}</span><span className="block text-xs font-semibold text-ink/70" title={`Taux du ${RATES.date}`}>{foreign(d.price)}</span></p> : undefined}>
       {d.outside && <p className="mt-4 rounded-2xl bg-sand/30 p-4 text-sm font-semibold">Excursion hors Menabe : ce site se trouve dans la région Melaky.</p>}
       {d.illustrative && <p className="mt-4 text-xs text-ink/60">Photo d’illustration prise sur la côte de Morondava, pas sur le site lui-même.</p>}
       <p className="mt-5 text-[17px] leading-relaxed">{d.long}</p>

@@ -3,7 +3,7 @@ import { toggleFavorite, useFavorites } from '../lib/favorites'
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../lib/i18n'
-import { ariary, img, type Circuit, type Destination, type Event } from '../data/content'
+import { ariary, foreign, img, type Circuit, type Destination, type Event } from '../data/content'
 
 export function useTitle(title: string) {
   useEffect(() => {
@@ -48,6 +48,7 @@ export function Price({ d }: { d: Destination }) {
   return (
     <span className="text-right leading-tight">
       <span className="block font-extrabold whitespace-nowrap">{ariary(d.price)}</span>
+      <span className="block text-xs font-semibold whitespace-nowrap text-ink/70">{foreign(d.price)}</span>
       <span className="block text-[11px] text-ink/55">{d.priceDemo ? 'prix d’exemple' : 'par personne'}</span>
     </span>
   )

@@ -199,6 +199,11 @@ export const credits: Record<string, { author: string; license: string; file: st
 
 export const ariary = (n: number) => `${n.toLocaleString('fr-FR')} Ar`
 
+// Équivalents indicatifs pour les visiteurs étrangers. Le prix de référence reste l'ariary.
+// Taux relevés sur open.er-api.com : à actualiser de temps en temps.
+export const RATES = { date: '26 décembre 2026', eur: 4940, usd: 4617 }
+export const foreign = (n: number) => `≈ ${Math.round(n / RATES.eur).toLocaleString('fr-FR')} € · ${Math.round(n / RATES.usd).toLocaleString('fr-FR')} $`
+
 export interface Event {
   id: string
   title: string

@@ -6,7 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import Steps from '../components/Steps'
 import { useTitle } from '../components/ui'
 import { EMAIL, WHATSAPP } from '../config'
-import { activities, ariary } from '../data/content'
+import { activities, ariary, foreign } from '../data/content'
 import { useCatalog } from '../lib/catalog'
 import { bookingSchema, buildSummary, tomorrow, type BookingValues } from '../lib/booking'
 import { clearDraft, loadDraft, saveDraft } from '../lib/draft'
@@ -191,7 +191,7 @@ export default function Booking() {
             <dl className="card divide-y divide-ink/10 px-5">
               {[['Voyage', choiceName(values.choice)], ['Départ', new Date(`${values.date}T00:00`).toLocaleDateString('fr-FR', { dateStyle: 'long' })], ['Voyageurs', values.travelers], ['Options', values.options.length || 'Aucune'], ['Contact', `${values.name} · ${values.phone}`], ['Prix', (() => {
                 const d = destinations.find((x) => x.slug === values.choice)
-                return d?.price ? `${ariary(d.price * values.travelers)} (${d.priceDemo ? 'exemple' : 'indicatif'}, à confirmer)` : 'Sur devis'
+                return d?.price ? `${ariary(d.price * values.travelers)} ${foreign(d.price * values.travelers)} (${d.priceDemo ? 'exemple' : 'indicatif'}, à confirmer)` : 'Sur devis'
               })()]].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 py-3.5"><dt className="text-ink/60">{k}</dt><dd className="text-right font-semibold break-words">{v}</dd></div>
               ))}
