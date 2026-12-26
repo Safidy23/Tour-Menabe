@@ -3,7 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { CircuitDetail, Circuits, DestinationDetail, Destinations } from './pages/Catalog'
 import Home from './pages/Home'
-import { About, Activities, Contact, Events, Faq, Gallery, Legal, NotFound, Privacy, Reviews, Stays } from './pages/Info'
+import { About, Activities, Contact, Events, Faq, Gallery, Legal, NotFound, Privacy, Reviews, Stays, Terms } from './pages/Info'
 
 // Chargées à la demande : carte (Leaflet) et formulaire (validation), pour alléger le premier affichage.
 const MapPage = lazy(() => import('./pages/MapPage'))
@@ -37,7 +37,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="avis" element={<Reviews />} />
           <Route path="faq" element={<Faq />} />
-          <Route path="conditions" element={<Legal page="cgv" />} />
+          <Route path="conditions" element={<Terms />} />
           <Route path="confidentialite" element={<Privacy />} />
           <Route path="annulation" element={<Legal page="cancel" />} />
           <Route path="*" element={<NotFound />} />

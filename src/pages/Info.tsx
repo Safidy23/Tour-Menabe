@@ -155,6 +155,18 @@ export function Faq() {
   )
 }
 
+const terms = [
+  ['Objet et éditeur', 'Ces conditions encadrent les demandes de voyage faites sur le site Menabe Travel, édité par Safidy Thierry Randriamahafaly (safilaureat@gmail.com, WhatsApp +261 38 77 800 79). Envoyer une demande implique de les avoir lues.'],
+  ['Demande et réservation', 'La demande envoyée sur le site est gratuite et ne vaut pas réservation. Elle précise le lieu ou le circuit, la date, le nombre de voyageurs (20 au plus) et vos coordonnées. La réservation n’est confirmée qu’après votre accord sur le devis et la confirmation des disponibilités par l’agence.'],
+  ['Prix et devise', 'Les prix sont exprimés en ariary (MGA). Ceux affichés sur le site sont indicatifs, et ceux marqués comme exemples ne constituent pas une offre. Le prix qui engage les deux parties est celui du devis accepté, qui précise ce qui est compris et ce qui ne l’est pas.'],
+  ['Acompte et paiement', 'Aucun paiement n’est effectué sur le site. Le montant de l’acompte éventuel, les échéances et les moyens de paiement sont indiqués par écrit dans le devis. Ne versez rien avant de l’avoir reçu et vérifié.'],
+  ['Modification et annulation', 'Tant que la demande n’est pas confirmée, vous pouvez l’annuler depuis votre compte. Pour modifier une demande ou annuler une réservation confirmée, contactez l’agence : les délais, frais et remboursements applicables sont ceux indiqués dans le devis accepté.'],
+  ['Déroulement du voyage', 'La saison, l’état des pistes, la météo ou la sécurité peuvent obliger à adapter un programme. L’agence vous en informe et propose une solution de remplacement. La faune étant sauvage, son observation n’est pas garantie.'],
+  ['Obligations du voyageur', 'Vous fournissez des informations exactes, vérifiez vos documents de voyage (passeport, visa) et les conseils de santé, signalez tout besoin particulier et respectez les consignes des guides, les sites protégés et les usages locaux (fady).'],
+  ['Responsabilités et assurance', 'Chaque partie répond des dommages causés par ses manquements, dans les limites prévues par la loi. Les événements imprévisibles et irrésistibles (force majeure) ne sont imputables à aucune d’elles. Nous vous recommandons une assurance voyage couvrant l’annulation, les frais médicaux et le rapatriement.'],
+  ['Réclamations et droit applicable', 'Adressez toute réclamation par écrit à l’adresse ci-dessus, avec la référence de votre demande. Nous recherchons d’abord une solution amiable. Ces conditions sont soumises au droit malgache.'],
+]
+
 const privacy = [
   ['Responsable du traitement', 'Le site Menabe Travel est édité par Safidy Thierry Randriamahafaly. Pour toute question sur vos données : safilaureat@gmail.com ou WhatsApp +261 38 77 800 79.'],
   ['Données collectées', 'Compte : adresse e-mail, mot de passe (conservé sous forme chiffrée, illisible pour nous), nom et téléphone si vous les renseignez. Demande de réservation : nom, téléphone, lieu ou circuit choisi, date, nombre de voyageurs, message et suivi de la demande. Nouvelles : adresse e-mail. Sécurité : historique des connexions et des actions effectuées dans les comptes.'],
@@ -166,20 +178,22 @@ const privacy = [
   ['Sécurité', 'Les échanges avec le site sont chiffrés (HTTPS) et des règles d’accès dans la base limitent ce que chaque compte peut voir. Aucun système n’étant infaillible, choisissez un mot de passe long que vous n’utilisez nulle part ailleurs.'],
 ]
 
-export function Privacy() {
-  useTitle('Politique de confidentialité')
+function Article({ title, sections }: { title: string; sections: string[][] }) {
+  useTitle(title)
   return (
     <>
-      <PageHead eyebrow="Informations légales" title="Politique de confidentialité">Dernière mise à jour : 26 décembre 2026.</PageHead>
+      <PageHead eyebrow="Informations légales" title={title}>Dernière mise à jour : 26 décembre 2026.</PageHead>
       <Body>
-        {privacy.map(([title, text]) => <section key={title} className="card p-5"><h2 className="text-xl">{title}</h2><p className="mt-2 text-ink/75">{text}</p></section>)}
+        {sections.map(([heading, text]) => <section key={heading} className="card p-5"><h2 className="text-xl">{heading}</h2><p className="mt-2 text-ink/75">{text}</p></section>)}
       </Body>
     </>
   )
 }
 
+export const Terms = () => <Article title="Conditions générales de vente" sections={terms} />
+export const Privacy = () => <Article title="Politique de confidentialité" sections={privacy} />
+
 const legal = {
-  cgv: ['Conditions générales de vente', ['Identité et agrément de l’agence', 'Prix, devise et acompte', 'Moyens de paiement', 'Responsabilités et assurances']],
   cancel: ['Conditions d’annulation', ['Délais d’annulation', 'Frais et remboursements', 'Annulation par l’agence', 'Cas de force majeure']],
 } as const
 
