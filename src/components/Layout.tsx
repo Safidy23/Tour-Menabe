@@ -6,6 +6,7 @@ import { useT } from '../lib/i18n'
 import { usePrefs } from '../lib/prefs'
 import { LangSelect, ModeButton } from './Controls'
 import Subscribe from './Subscribe'
+import Author from './Author'
 import { useStaff } from '../lib/staff'
 
 const main = [
@@ -184,6 +185,7 @@ export default function Layout() {
             )
           })}
         </div>
+        <Author />
         <p className="border-t border-white/10 py-4 text-center text-xs text-white/55">© {new Date().getFullYear()} Menabe Travel</p>
       </footer>
 
