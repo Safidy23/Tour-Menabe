@@ -155,9 +155,31 @@ export function Faq() {
   )
 }
 
+const privacy = [
+  ['Responsable du traitement', 'Le site Menabe Travel est édité par Safidy Thierry Randriamahafaly. Pour toute question sur vos données : safilaureat@gmail.com ou WhatsApp +261 38 77 800 79.'],
+  ['Données collectées', 'Compte : adresse e-mail, mot de passe (conservé sous forme chiffrée, illisible pour nous), nom et téléphone si vous les renseignez. Demande de réservation : nom, téléphone, lieu ou circuit choisi, date, nombre de voyageurs, message et suivi de la demande. Nouvelles : adresse e-mail. Sécurité : historique des connexions et des actions effectuées dans les comptes.'],
+  ['Pourquoi nous les utilisons', 'Créer et protéger votre compte, étudier et suivre vos demandes, vous recontacter à leur sujet, envoyer les nouvelles aux personnes abonnées et détecter les usages abusifs. Vos données ne sont ni vendues ni utilisées pour de la publicité. Aucun paiement n’est effectué sur le site.'],
+  ['Qui peut y accéder', 'Vous, pour votre compte et vos demandes, et les membres de l’équipe habilités. Nos prestataires techniques les traitent pour faire fonctionner le site : Supabase (base de données et comptes, Union européenne) et Vercel (hébergement du site, qui enregistre des données techniques comme l’adresse IP). La carte charge ses images depuis OpenStreetMap et les polices de caractères viennent de Google Fonts : ces services reçoivent aussi votre adresse IP.'],
+  ['Stockage sur votre appareil', 'Le site garde sur votre appareil votre session de connexion, le brouillon de votre demande, vos favoris, la langue, le mode clair ou sombre et votre abonnement. Il n’utilise pas de cookie publicitaire ni d’outil de mesure d’audience. Effacer les données du navigateur supprime ces informations.'],
+  ['Durée de conservation', 'Compte : jusqu’à votre demande de suppression. Demandes de réservation : 3 ans au plus après le dernier échange. Abonnement aux nouvelles : jusqu’à votre désinscription. Historique de sécurité : 12 mois au plus.'],
+  ['Vos droits', 'Conformément à la loi malgache n° 2014-038 sur la protection des données à caractère personnel, vous pouvez demander à consulter, corriger ou supprimer vos données, vous opposer à leur utilisation ou vous désabonner. Écrivez-nous à l’adresse ci-dessus : nous répondons sous 30 jours.'],
+  ['Sécurité', 'Les échanges avec le site sont chiffrés (HTTPS) et des règles d’accès dans la base limitent ce que chaque compte peut voir. Aucun système n’étant infaillible, choisissez un mot de passe long que vous n’utilisez nulle part ailleurs.'],
+]
+
+export function Privacy() {
+  useTitle('Politique de confidentialité')
+  return (
+    <>
+      <PageHead eyebrow="Informations légales" title="Politique de confidentialité">Dernière mise à jour : 26 décembre 2026.</PageHead>
+      <Body>
+        {privacy.map(([title, text]) => <section key={title} className="card p-5"><h2 className="text-xl">{title}</h2><p className="mt-2 text-ink/75">{text}</p></section>)}
+      </Body>
+    </>
+  )
+}
+
 const legal = {
   cgv: ['Conditions générales de vente', ['Identité et agrément de l’agence', 'Prix, devise et acompte', 'Moyens de paiement', 'Responsabilités et assurances']],
-  privacy: ['Politique de confidentialité', ['Responsable du traitement', 'Données collectées et finalités', 'Durée de conservation', 'Droit d’accès, de correction et de suppression']],
   cancel: ['Conditions d’annulation', ['Délais d’annulation', 'Frais et remboursements', 'Annulation par l’agence', 'Cas de force majeure']],
 } as const
 
@@ -169,7 +191,6 @@ export function Legal({ page }: { page: keyof typeof legal }) {
       <PageHead eyebrow="Informations légales" title={title} />
       <Body>
         <p className="rounded-2xl bg-sand/30 p-4 text-sm font-semibold">Document en préparation : le texte définitif doit être fourni et validé par l’agence avant la mise en ligne commerciale.</p>
-        {page === 'privacy' && <p className="card p-5">Les informations du formulaire sont gardées sur votre appareil. Elles sont enregistrées chez notre hébergeur Supabase (Union européenne) lorsque vous créez un compte, envoyez une demande ou vous abonnez aux nouvelles (adresse e-mail). Le journal de sécurité conserve les connexions des comptes. La carte charge ses images depuis OpenStreetMap et les polices viennent de Google Fonts.</p>}
         {sections.map((s) => <section key={s} className="card p-5"><h2 className="text-xl">{s}</h2><p className="mt-1 text-sm text-ink/55">À compléter.</p></section>)}
       </Body>
     </>

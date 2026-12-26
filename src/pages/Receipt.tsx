@@ -1,4 +1,5 @@
-import { ChevronLeft, Compass, Printer, ShieldCheck } from 'lucide-react'
+import { ChevronLeft, Printer, ShieldCheck } from 'lucide-react'
+import Logo from '../components/Logo'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Steps from '../components/Steps'
@@ -58,7 +59,7 @@ export default function Receipt() {
       <Link to="/compte" className="flex min-h-11 items-center gap-1 text-sm font-semibold print:hidden"><ChevronLeft size={18} />Mes demandes</Link>
       <article className="card mt-2 overflow-hidden print:border-0 print:shadow-none">
         <header className="flex items-center justify-between gap-3 border-b border-dashed border-ink/20 p-5">
-          <div className="flex items-center gap-2"><Compass size={26} /><strong>MENABE TRAVEL</strong></div>
+          <div className="flex items-center gap-2"><Logo /><strong>MENABE TRAVEL</strong></div>
           <span className="text-right text-xs text-ink/60">Émis le<br />{date(booking.created_at)}</span>
         </header>
         <div className="p-5">

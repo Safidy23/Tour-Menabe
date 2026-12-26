@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp as ArrowUpIcon, Ban as ProhibitIcon, BedDouble as BedIcon, Binoculars as BinocularsIcon, CalendarCheck as CalendarCheckIcon, CalendarDays, ChevronDown as CaretDownIcon, CircleHelp as QuestionIcon, Compass as CompassIcon, FileText as FileTextIcon, House as HouseIcon, Images as ImagesIcon, Info as InfoIcon, Map as MapTrifoldIcon, MapPin as MapPinIcon, Menu as ListIcon, Phone as PhoneIcon, Route as PathIcon, ShieldCheck as ShieldCheckIcon, Star as StarIcon, UserRound as UserCircleIcon, X as XIcon, type LucideIcon as Icon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Ban as ProhibitIcon, BedDouble as BedIcon, Binoculars as BinocularsIcon, CalendarCheck as CalendarCheckIcon, CalendarDays, ChevronDown as CaretDownIcon, CircleHelp as QuestionIcon, FileText as FileTextIcon, House as HouseIcon, Images as ImagesIcon, Info as InfoIcon, Map as MapTrifoldIcon, MapPin as MapPinIcon, Menu as ListIcon, Phone as PhoneIcon, Route as PathIcon, ShieldCheck as ShieldCheckIcon, Star as StarIcon, UserRound as UserCircleIcon, X as XIcon, type LucideIcon as Icon } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useT } from '../lib/i18n'
 import { usePrefs } from '../lib/prefs'
 import { LangSelect, ModeButton } from './Controls'
 import Subscribe from './Subscribe'
 import Author from './Author'
+import Logo from './Logo'
+import BackToTop from './BackToTop'
 import { useStaff } from '../lib/staff'
 
 const main = [
@@ -43,7 +45,7 @@ const icons: Record<string, Icon> = {
 function Brand() {
   return (
     <Link to="/" className="flex min-h-12 items-center gap-2.5" aria-label="Menabe Travel, accueil">
-      <span className="grid size-10 place-items-center rounded-2xl bg-deep text-lagoon"><CompassIcon size={24} /></span>
+      <Logo />
       <span className="leading-none">
         <strong className="block text-[15px] tracking-wide">MENABE</strong>
         <small className="text-[10px] tracking-[.22em] text-ink/60">TRAVEL</small>
@@ -62,14 +64,6 @@ export default function Layout() {
   const closeRef = useRef<HTMLButtonElement>(null)
   // Les fiches ont leur propre barre d'action : on masque alors la navigation basse.
   const detail = /^\/(destinations|circuits)\/.+/.test(pathname)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 700)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
@@ -189,11 +183,7 @@ export default function Layout() {
         <p className="border-t border-white/10 py-4 text-center text-xs text-white/55">© {new Date().getFullYear()} Menabe Travel</p>
       </footer>
 
-      {scrolled && !menuOpen && (
-        <button onClick={() => window.scrollTo({ top: 0 })} className="fixed right-4 bottom-28 z-30 grid size-12 place-items-center rounded-full bg-deep text-white shadow-xl lg:bottom-6" aria-label={t('Haut de page')}>
-          <ArrowUpIcon size={20} />
-        </button>
-      )}
+      {!menuOpen && <BackToTop />}
 
       {!detail && (
         <nav aria-label="Navigation rapide" className="fixed inset-x-3 bottom-[calc(.6rem+env(safe-area-inset-bottom))] z-40 mx-auto grid h-17 max-w-md grid-cols-5 rounded-[1.75rem] border border-ink/8 bg-surface/95 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur-xl lg:hidden">
