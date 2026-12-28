@@ -78,7 +78,7 @@ export default function Receipt() {
             </span>
           </div>
           {!!booking.total_price && <p className="mt-2 text-xs text-ink/55">Euros et dollars à titre indicatif (taux du {RATES.date}). Seul le montant en ariary fait référence.</p>}
-          {booking.price_demo && <p className="mt-2 text-sm font-semibold text-red-700">Prix d’exemple, sans valeur commerciale.</p>}
+          {booking.price_demo && <p className="mt-2 text-sm font-semibold">Prix indicatif, à confirmer par l’agence.</p>}
           {booking.message && <p className="mt-3 text-sm break-words whitespace-pre-wrap text-ink/70">{booking.message}</p>}
           <p className="mt-4 flex gap-2 text-xs text-ink/60"><ShieldCheck size={18} className="shrink-0" />Ce document atteste l’envoi d’une demande. Ce n’est ni une facture, ni une preuve de paiement, ni une confirmation de place.</p>
         </div>
